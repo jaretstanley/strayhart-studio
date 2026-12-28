@@ -207,6 +207,26 @@ body>footer,footer.in{display:grid!important;grid-template-columns:minmax(0,7fr)
 .wd>.dull{animation:none}.dull i{animation:key .01s linear var(--dl) backwards}@keyframes key{from{opacity:0}}
 .desk .acts .btn{animation:rise .7s cubic-bezier(.16,1.3,.3,1) .75s backwards}.desk .acts .btn+.btn{animation-delay:.87s}@keyframes rise{from{translate:0 200px}}
 .it{animation:popin .6s cubic-bezier(.2,1.5,.4,1) var(--pd,.9s) backwards}@keyframes popin{from{scale:0}}}
+
+/* the words on the home page move, a different way in each section */
+.cut em{font-style:normal;display:inline-block;white-space:nowrap}.cut i{display:inline-block;font-style:normal}
+.cut.wr{-webkit-mask:none!important;mask:none!important}.cut.wr.set{-webkit-mask:var(--wear) 0 0/800px!important;mask:var(--wear) 0 0/800px!important}
+.mo .cut i{transition:transform var(--t,.75s) var(--e,cubic-bezier(.16,1.15,.3,1)) var(--d,0s),opacity .2s var(--d,0s)}.mo .cut:not(.here) i{transform:var(--tf);opacity:0;transition:transform .3s,opacity .15s}
+.dl{font:400 .94em/1 Arial,Helvetica,sans-serif;letter-spacing:-.01em;color:#9fb0cd}.mo .cut .dl i{transition:opacity .01s var(--d)}
+#s1 .tg{font-size:.8em;margin:0 .06em;vertical-align:.04em}
+.cut .tg::before{transition:scale .35s .8s cubic-bezier(.2,1.6,.4,1)}.mo .cut:not(.here) .tg::before{scale:0;transition:none}
+.cut.wr{padding-block:.4em!important;margin-block:-.4em!important}.end h2.wr{margin-bottom:-.2em!important}.lead h2.wr{padding-bottom:.6em!important;margin-bottom:-.2em!important}
+#s3 .own1 i{letter-spacing:0;margin-right:.03em;rotate:var(--r3)}
+.hang{transform-origin:3% 20%}.mo .here .hang{animation:hang 2.4s 1s cubic-bezier(.4,0,.4,1) both}@keyframes hang{0%{rotate:0deg}18%{rotate:15deg}36%{rotate:3deg}54%{rotate:11deg}72%{rotate:6deg}88%{rotate:9deg}to{rotate:8deg}}
+.call{position:relative}.mo .here .call{animation:ring .5s 1s linear 2}@keyframes ring{0%,to{rotate:0deg}10%,50%,90%{rotate:-2.5deg}30%,70%{rotate:2.5deg}}
+.call svg{position:absolute;left:-3%;top:26%;width:106%;height:52%;overflow:visible;pointer-events:none}.call path{fill:none;stroke:#e5391b;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}.here .call path{stroke-dashoffset:0;transition:stroke-dashoffset .55s 2.05s cubic-bezier(.6,0,.2,1)}
+.mo .door:not(.here) :is(span,u,li,.six i,.dw),.mo .own:not(.here) .ot p,.mo .end:not(.here) .btn{opacity:0}
+.mo .door.here span{animation:fromL .7s .35s cubic-bezier(.16,1.15,.3,1) backwards}.mo .door.here u{animation:fromL .7s .47s cubic-bezier(.16,1.15,.3,1) backwards}
+.mo .door.here li{animation:fromR .7s calc(.25s + var(--n)*.08s) cubic-bezier(.16,1.15,.3,1) backwards}.mo .door.here .dw,.mo .own.here .ot p{animation:fromR .8s .2s cubic-bezier(.16,1.15,.3,1) backwards}
+.mo .door.here .six i{animation:popin .5s calc(.2s + var(--n)*.07s) cubic-bezier(.2,1.5,.4,1) backwards}.mo .end.here .btn{animation:fromL .7s 1s cubic-bezier(.16,1.15,.3,1) backwards}
+@keyframes fromL{from{transform:translateX(-90vw)}}@keyframes fromR{from{transform:translateX(80vw)}}
+.mo footer.in>img{-webkit-mask:linear-gradient(104deg,#000 calc(var(--w) - 9%),#0000 var(--w));mask:linear-gradient(104deg,#000 calc(var(--w) - 9%),#0000 var(--w))}.mo footer.in:not(.here)>img{--w:0%}.mo footer.in.here>img{animation:inkin 1.4s linear backwards}
+.mo footer.in:not(.here) .fl a{opacity:0}.mo footer.in.here .fl a{animation:drop .6s calc(.2s + var(--n)*.09s) cubic-bezier(.2,1.4,.4,1) backwards}@keyframes drop{from{transform:translateY(-240px) rotate(40deg)}}
 </style></head><body data-ink="l">
 <nav class="in" aria-label="Main"><a class="home" href="#home" aria-label="Strayhart Studio home"><img class="lt" src="stacked.png" width="700" height="350" alt=""><img class="dk" src="stacked-black.png" width="700" height="350" alt=""></a><a class="t1" href="#work">Work</a><a class="t2" href="#services">Services</a><a class="t3" href="#pricing">Pricing</a><a class="t4" href="#about">About</a><a class="btn t5" href="#start">Start a project</a></nav>
 <span id="cue" aria-hidden="true"></span><div id="wipe" aria-hidden="true"></div><img id="peek" src="lawn.jpg" alt="">
@@ -438,6 +458,44 @@ const T=$('tilt').parentNode.getBoundingClientRect(),q=Math.max(0,Math.min(1,(h-
 const E=$('end').getBoundingClientRect(),z=Math.max(0,Math.min(1,(h-E.top)/E.height));$('fly2').style.transform=`translate(${(z-1)*w*.7}px,${(1-z)*h*.55+h*.06}px) rotate(${(1-z)*-70}deg)`};
 let mf=0;addEventListener('scroll',()=>{if(!mf)mf=requestAnimationFrame(()=>{mf=0;move();drive()})},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.pop').forEach(e=>io.observe(e));
+// the rest of the home page: letters arrive by section, then dodge the cursor
+if(!calm){const qs=s=>document.querySelector(s),GR=[],cutUp=(host,box,f,o={})=>{host.classList.add('cut');if(o.wr)host.classList.add('wr');if(o.label!==0)host.setAttribute('aria-label',(o.text||host.innerText||box.textContent).replace(/\s+/g,' ').trim());const L=[];let wi=0,li=0;[...box.childNodes].forEach(n=>{if(n.nodeType!==3)return;const fr=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){fr.append(' ');return}const e=document.createElement('em');e.setAttribute('aria-hidden','true');[...w].forEach((c,k)=>{const i=document.createElement('i');i.textContent=c;const v=f(wi,k,li,w,w.length)||{};i.style.setProperty('--tf',v.tf||'none');i.style.setProperty('--d',(v.d||0)+'s');if(v.t)i.style.setProperty('--t',v.t+'s');e.append(i);L.push({e:i,x:0,y:0,vx:0,vy:0});li++});wi++;fr.append(e)});n.replaceWith(fr)});const g={host,L,ok:0,box:0};GR.push(g);return g};
+const T=(x,y,r=0)=>`translate(${x},${y}) rotate(${r}deg)`,rnd=i=>Math.abs(Math.sin(i*91.7+3)*4375.8)%1,ems=h=>[...h.querySelectorAll('em')];
+// 1. a line of clones marches in, then "isn't" crashes the line
+const s1=$('s1'),s2=$('s2'),s3=$('s3'),sp=h=>h.firstElementChild;
+cutUp(s1,sp(s1),(w,k,l,t)=>t==="isn't"?{tf:T('0','-85vh',-70),d:.75}:{tf:T('-105vw','0'),d:w*.06,t:.8},{wr:1,text:s1.textContent});ems(s1).find(e=>e.textContent==="isn't").classList.add('tg','g0');
+// 2. rises in a wave, and "theirs?" is typed in plain Arial
+cutUp(s2,sp(s2),(w,k,l,t)=>t==='theirs?'?{d:.95+k*.07}:{tf:T('0','1.3em',12),d:l*.018},{wr:1,text:s2.textContent});ems(s2).at(-1).classList.add('dl');
+// 3. every letter of "stray" comes from its own direction, in its own lettering
+cutUp(s3,sp(s3),(w,k,l,t)=>t==='stray.'?{tf:T((rnd(k)*140-70)+'vw',(k%2?80:-50)+'vh',(rnd(k+9)-.5)*500),d:.2+k*.08,t:1}:{tf:T('-90vw','0'),d:w*.08},{text:s3.textContent});{const e=ems(s3).at(-1);e.classList.add('own1');const F=[['Archivo',800],['Young Serif',400],['Alfa Slab One',400],['Bodoni Moda',400],['Dela Gothic One',400],['Familjen Grotesk',700]];[...e.children].forEach((i,k)=>{i.style.fontFamily=`"${F[k][0]}"`;i.style.fontWeight=F[k][1];i.style.setProperty('--r3',[-7,5,-4,8,-9,0][k]+'deg')})}
+// 4. "strays." comes loose and hangs
+const lh=qs('.lead h2');lh.classList.remove('pop','lf','worn');cutUp(lh,lh,(w,k,l)=>w<2?{tf:T('-80vw','0'),d:w*.1}:{tf:T('90vw','0'),d:.2+k*.03},{wr:1});ems(lh).at(-1).classList.add('hang');
+// 5. each door gets its own entrance
+const DM=[(w,k)=>({tf:T('0','-75vh',k%2?35:-35),d:k*.09}),(w,k)=>({tf:T('0','1.25em',18),d:k*.045}),(w,k)=>({tf:T(k%2?'95vw':'-95vw','0'),d:.04*k,t:.85}),(w,k)=>({tf:'perspective(700px) rotateX(-540deg) scale(.4)',d:k*.07,t:1}),(w,k)=>({tf:T('115vw','-30vh',120),d:k*.08,t:.8})];
+const DG=DR.map((a,i)=>{const b=a.querySelector('b');a.setAttribute('aria-label',[b,a.querySelector('span'),a.querySelector('u')].map(e=>e.textContent.replace(/\.$/,'')).join('. '));[...a.querySelectorAll('li'),...a.querySelectorAll('.six i')].forEach((e,n)=>e.style.setProperty('--n',n%6));return cutUp(b,b,DM[i],{label:0})});
+// 6. "calling us" rings, then gets crossed out
+const oh=qs('.own h2');oh.classList.remove('worn');cutUp(oh,oh,(w,k)=>({tf:T((w%2?95:-95)+'vw','0'),d:w*.07}),{wr:1});{const [a,b]=ems(oh).slice(-2),c=document.createElement('em');c.className='call';a.before(c);c.append(a,' ',b);c.insertAdjacentHTML('beforeend','<svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 34C90 18 210 40 396 12C300 26 120 40 40 52C160 44 290 40 384 38"/></svg>')}
+// 7. "stray?" chases the star in
+const eh=qs('.end h2');eh.classList.remove('worn');cutUp(eh,eh,(w,k,l)=>w<2?{tf:T('0','1.4em',10),d:l*.03}:{tf:T('-100vw','45vh',-160),d:.3+(5-k)*.08,t:.95},{wr:1});
+// the big moving words dodge too
+document.querySelectorAll('.words p>span').forEach(s=>{cutUp(s,s,()=>({}),{label:0});s.classList.add('here')});const stars=[...document.querySelectorAll('.words img')];
+const ft=[...document.querySelectorAll('footer.in')];ft.forEach(f=>f.querySelectorAll('.fl a').forEach((a,n)=>a.style.setProperty('--n',n)));
+const by=h=>GR.find(g=>g.host===h),set=(g,on)=>{if(g.host.classList.contains('here')!==on){g.host.classList.toggle('here',on);g.ok=on?performance.now()+(g.host===oh?2700:1900):1/0;g.box=0;g.host.classList.remove('set')}else if(on&&performance.now()>g.ok)g.host.classList.add('set')};GR.forEach(g=>g.ok=g.host.closest('.words')?0:1/0);
+const near=(e,lo=.82)=>{const r=e.getBoundingClientRect(),h=innerHeight;return r.height>0&&r.top<h*lo&&r.bottom>-h*.2},gone=e=>{const r=e.getBoundingClientRect();return !r.height||r.top>innerHeight||r.bottom<-innerHeight*.5};
+const see=(g,e=g.host)=>{if(near(e))set(g,true);else if(gone(e))set(g,false)};
+const look=()=>{const h=innerHeight,home=document.body.dataset.at==='home';ft.forEach(f=>{const r=f.getBoundingClientRect();if(r.height&&r.top<h*.75)f.classList.add('here');else if(!r.height||r.top>h)f.classList.remove('here')});if(!home){GR.forEach(g=>{if(!g.host.closest('.words'))set(g,false)});DR.forEach(d=>d.classList.remove('here'));$('own').classList.remove('here');$('end').classList.remove('here');return}
+const r=$('scene').getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-h)));set(by(s1),p<=.2&&r.top<h*.45);set(by(s2),p>.23&&p<=.42);set(by(s3),p>=.6);
+see(by(lh));see(by(oh));see(by(eh));$('own').classList.toggle('here',oh.classList.contains('here'));$('end').classList.toggle('here',eh.classList.contains('here'));
+const d=DK.getBoundingClientRect(),q=-d.top/(d.height-h)*4;DR.forEach((a,i)=>{const on=i?q>i-.5:d.top<h*.8,off=i?q<i-.75:d.top>h;if(on||off){a.classList.toggle('here',on);set(DG[i],on)}});
+stars.forEach((s,i)=>s.style.rotate=(scrollY*(i%2?-.22:.22)).toFixed(1)+'deg')};
+let lf2=0;const later=()=>{GR.forEach(g=>g.box=0);if(!lf2)lf2=requestAnimationFrame(()=>{lf2=0;look()})};addEventListener('scroll',later,{passive:true});addEventListener('resize',later);later();setInterval(()=>{if(!document.hidden&&document.body.dataset.at==='home')look()},350);
+// letters step away from the cursor, then wander home
+let mx2=-9999,my2=-9999,rf=0;const hot=()=>performance.now();
+const meas2=g=>{const r=g.host.getBoundingClientRect(),fs=parseFloat(getComputedStyle(g.host).fontSize);g.R=Math.max(100,fs*.75);g.F=Math.min(90,Math.max(40,fs*.42));g.box={l:r.left-g.R,r:r.right+g.R,t:r.top-g.R,b:r.bottom+g.R,on:r.height&&r.bottom>0&&r.top<innerHeight};if(g.box.on)g.L.forEach(o=>{const c=o.e.getBoundingClientRect();o.cx=c.left+c.width/2-o.x;o.cy=c.top+c.height/2-o.y})};
+const walk=()=>{let live=0;const now=hot(),top=DG.reduce((a,g,i)=>g.host.classList.contains('here')?i:a,-1);GR.forEach(g=>{if(!g.moving&&now<g.ok)return;const di=DG.indexOf(g);if(!g.box)meas2(g);const b=g.box,inn=b.on&&now>=g.ok&&(di<0||di===top)&&mx2>b.l&&mx2<b.r&&my2>b.t&&my2<b.b;if(!inn&&!g.moving)return;let m=0;g.L.forEach(o=>{let fx=0,fy=0;if(inn){const dx=o.cx-mx2,dy=o.cy-my2,d=Math.hypot(dx,dy)||1;if(d<g.R){const f=(1-d/g.R)**1.5*g.F;fx=dx/d*f;fy=dy/d*f}}o.vx=(o.vx+(fx-o.x)*.11)*.76;o.vy=(o.vy+(fy-o.y)*.11)*.76;o.x+=o.vx;o.y+=o.vy;if(Math.abs(o.vx)+Math.abs(o.vy)+(fx||fy?0:Math.abs(o.x)+Math.abs(o.y))>.1){m=1;o.e.style.translate=`${o.x.toFixed(1)}px ${o.y.toFixed(1)}px`}else if(!fx&&!fy&&o.x){o.x=o.y=o.vx=o.vy=0;o.e.style.translate=''}});g.moving=m;live|=m});rf=live?requestAnimationFrame(walk):0};
+const nudge=(x,y)=>{if(document.body.dataset.at!=='home')return;mx2=x;my2=y;if(!rf)rf=requestAnimationFrame(walk)};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')nudge(e.clientX,e.clientY)},{passive:true});document.documentElement.addEventListener('pointerleave',()=>nudge(-9999,-9999));addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){nudge(e.clientX,e.clientY);setTimeout(()=>nudge(-9999,-9999),320)}},{passive:true})}
+
 // a click on empty space leaves an ink star
 document.addEventListener('click',e=>{if(calm||e.target.closest('a,button,input,textarea,label,summary,.it,.bar,#town,#pin,nav,.dkv')||!e.clientX)return;if([...document.querySelectorAll('a,button,input,textarea,label,summary')].some(n=>{const r=n.getBoundingClientRect();return r.width&&e.clientX>r.left-56&&e.clientX<r.right+56&&e.clientY>r.top-52&&e.clientY<r.bottom+52}))return;const s=document.createElement('img');s.src=document.body.dataset.at==='about'?'star.png':'star.png';s.alt='';s.className='ink1';s.style.left=e.pageX-46+'px';s.style.top=e.pageY-40+'px';s.style.rotate=Math.random()*360+'deg';const dk=e.target.closest('.price,.ab');if(dk)s.style.filter='brightness(0)';document.body.append(s);setTimeout(()=>s.remove(),5000)});
 // torn paper rips away between pages
