@@ -190,6 +190,23 @@ body>footer,footer.in{display:grid!important;grid-template-columns:minmax(0,7fr)
 /* form boxes: paper slips */
 #ask :is(input[type=text],textarea){border:0!important;border-radius:0!important;background:url(grain.png),#fffdf7!important;color:#0c0c0e;padding:14px 20px!important;clip-path:polygon(0 5%,46% 0,100% 6%,99.2% 95%,58% 100%,.6% 96%)}#ask .q:nth-of-type(even) :is(input[type=text],textarea){clip-path:polygon(.8% 0,60% 6%,100% 1%,99.4% 100%,38% 95%,0 99%)}#ask :is(input[type=text],textarea):focus-visible{outline:0!important;box-shadow:inset 0 -7px 0 #f0b22e}
 @media(max-width:820px){.chan{padding-top:172px!important}.ab{padding-top:168px!important}.go{padding-top:34px!important}}
+
+@property --w{syntax:"<percentage>";inherits:false;initial-value:118%}
+.desk .logo{-webkit-mask:linear-gradient(104deg,#000 calc(var(--w) - 9%),#0000 var(--w));mask:linear-gradient(104deg,#000 calc(var(--w) - 9%),#0000 var(--w))}
+.pen{position:absolute;left:0;top:0;width:74px;z-index:31;pointer-events:none;opacity:0;filter:drop-shadow(0 3px 5px #000a)}
+.desk h1{font-size:clamp(28px,3.05vw,48px);line-height:1.2;max-width:19em;text-wrap:wrap;-webkit-mask:none;mask:none}
+.desk h1>span{display:block}.wd{display:inline-block;white-space:nowrap;translate:calc(var(--go,0)*var(--dx)) 0}.wd>span{display:inline-block}.wd i{display:inline-block;font-style:normal;will-change:translate}
+.tg{position:relative;isolation:isolate;display:inline-block;padding:.13em .34em .17em;line-height:1;color:var(--tc);rotate:var(--tr);letter-spacing:-.02em;filter:drop-shadow(0 4px 4px #0006);transition:rotate .3s cubic-bezier(.2,1.8,.4,1),scale .3s cubic-bezier(.2,1.8,.4,1)}.tg::before{content:"";position:absolute;inset:0;z-index:-1;background:url(grain.png),linear-gradient(var(--tb),var(--tb));clip-path:var(--cut)}.tg+i{margin-left:-.02em}.tg:hover{rotate:0deg;scale:1.08}
+.g0{--tb:#e5391b;--tc:#140c0a;--tr:-2.5deg;--cut:polygon(0 9%,38% 0,100% 6%,98% 91%,55% 100%,2% 94%);font:800 .84em/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
+.g1{--tb:#dedad0;--tc:#0c0c0e;--tr:2deg;--cut:polygon(2% 0,64% 7%,99% 0,100% 95%,42% 100%,0 91%);font:400 1em/1 "Young Serif",serif}
+.g2{--tb:#f0b22e;--tc:#0c0c0e;--tr:-1.5deg;--cut:polygon(0 4%,52% 0,97% 8%,100% 100%,30% 93%,3% 100%);font:400 1.06em/1 "Alfa Slab One",serif}
+.dull{font:400 .9em/1 Arial,Helvetica,sans-serif;letter-spacing:0;color:#b4c2da}
+@media(prefers-reduced-motion:no-preference){
+.desk .logo{animation:inkin 1.5s linear backwards}@keyframes inkin{from{--w:0%}}
+.wd>span{animation:slide .85s cubic-bezier(.16,1.12,.3,1) var(--dl) backwards}@keyframes slide{from{translate:var(--fx) var(--fy,0);rotate:var(--fr,0deg)}}
+.wd>.dull{animation:none}.dull i{animation:key .01s linear var(--dl) backwards}@keyframes key{from{opacity:0}}
+.desk .acts .btn{animation:rise .7s cubic-bezier(.16,1.3,.3,1) .75s backwards}.desk .acts .btn+.btn{animation-delay:.87s}@keyframes rise{from{translate:0 200px}}
+.it{animation:popin .6s cubic-bezier(.2,1.5,.4,1) var(--pd,.9s) backwards}@keyframes popin{from{scale:0}}}
 </style></head><body data-ink="l">
 <nav class="in" aria-label="Main"><a class="home" href="#home" aria-label="Strayhart Studio home"><img class="lt" src="stacked.png" width="700" height="350" alt=""><img class="dk" src="stacked-black.png" width="700" height="350" alt=""></a><a class="t1" href="#work">Work</a><a class="t2" href="#services">Services</a><a class="t3" href="#pricing">Pricing</a><a class="t4" href="#about">About</a><a class="btn t5" href="#start">Start a project</a></nav>
 <span id="cue" aria-hidden="true"></span><div id="wipe" aria-hidden="true"></div><img id="peek" src="lawn.jpg" alt="">
@@ -201,8 +218,8 @@ body>footer,footer.in{display:grid!important;grid-template-columns:minmax(0,7fr)
 <div class="it card" data-go="work,4" data-cue="See our own brand" data-p="55,12,5,50,37" aria-hidden="true"><img src="stacked-black.png" width="700" height="350" alt="" draggable="false"></div>
 <div class="it stk" data-go="about" data-cue="Meet Strayhart" data-p="7,56,-12,3,40" aria-hidden="true"><img src="star.png" width="1000" height="880" alt="" draggable="false"></div>
 <div class="it chips xs" data-go="services" data-cue="Try your colors" data-p="38,13,9" aria-hidden="true"><b style="background:#0c0c0e"></b><b style="background:#16294a"></b><b style="background:#5d7ba8"></b><b style="background:#e3ebf6"></b><b style="background:#dedad0"></b></div>
-<div class="it aa xs" data-go="services" data-cue="Try your name" data-p="25,60,8" aria-hidden="true">Aa</div>
-<div class="it menu xs" data-go="work,3" data-cue="Open the restaurant site" data-p="68,58,-6" aria-hidden="true"><i></i><b>Slow Ember</b></div>
+<div class="it aa xs" data-go="services" data-cue="Try your name" data-p="25,53,8" aria-hidden="true">Aa</div>
+<div class="it menu xs" data-go="work,3" data-cue="Open the restaurant site" data-p="68,54,-6" aria-hidden="true"><i></i><b>Slow Ember</b></div>
 <div class="low"><h1>Websites, logos and branding for local businesses that don't want to look like everybody else.</h1><div class="acts"><a class="btn" href="#start">Start a project</a><a class="btn o" href="#work">See our work</a></div></div></header>
 <section class="words rip" aria-hidden="true"><p data-x="-1"><span class="f2">Websites</span><img src="star.png" alt=""><span class="f4">Logos</span><img src="star.png" alt=""><span class="f3">Branding</span></p><p data-x="1"><span class="f1">Design</span><img src="star.png" alt=""><span style="font-family:'Dela Gothic One'">Menus</span><img src="star.png" alt=""><span class="f0">Signs</span><img src="star.png" alt=""><span style="font-family:'Alfa Slab One'">Shirts</span></p></section>
 <section class="scene" id="scene"><div class="pin" id="pin"><canvas id="sf" aria-hidden="true"></canvas><div class="splash" id="sp"></div><div class="splash" id="sp2"></div><div class="g hero4" id="hx"><img src="lawn.jpg" alt=""><img src="salon.jpg" alt=""><img src="barber.jpg" alt=""><img src="restaurant.jpg" alt=""></div><div class="g hy" id="hy"><img src="lawn.jpg" alt=""><img src="salon.jpg" alt=""><img src="barber.jpg" alt=""><img src="restaurant.jpg" alt=""></div><h2 id="s1"><span>Your business isn't like everybody else's.</span></h2><h2 id="s2" class="off"><span>So why does your website look like theirs?</span></h2><h2 id="s3" class="off"><span>Let yours stray.</span></h2><div class="gal off" id="gal"><button class="ar" type="button" aria-label="Previous website"><i></i></button><button class="nm" type="button" aria-live="polite"></button><button class="ar" type="button" aria-label="Next website"><i></i></button></div><img class="st2" id="sx" src="star.png" width="1000" height="880" alt=""></div></section>
@@ -261,6 +278,32 @@ const kick=()=>{if(!run)run=requestAnimationFrame(tick)};
 its.forEach(o=>{let px,py,t,mv=0;o.el.addEventListener('pointerdown',e=>{e.preventDefault();o.held=1;mv=0;o.vx=o.vy=0;px=e.clientX;py=e.clientY;t=e.timeStamp;o.el.setPointerCapture(e.pointerId);top=top%25+1;o.el.style.zIndex=top+3});
 o.el.addEventListener('pointermove',e=>{if(!o.held)return;const dx=e.clientX-px,dy=e.clientY-py;mv+=Math.hypot(dx,dy);const dt=Math.max(8,e.timeStamp-t);o.x+=dx;o.y+=dy;o.vx=o.vx*.4+dx/dt*16*.6;o.vy=o.vy*.4+dy/dt*16*.6;px=e.clientX;py=e.clientY;t=e.timeStamp;put(o)});
 const up=e=>{if(!o.held)return;o.held=0;if(e.type==='pointerup'&&mv<7){o.vx=o.vy=0;open(o.el.dataset);return}if(calm||e.timeStamp-t>90)o.vx=o.vy=0;const k=30/Math.max(30,Math.hypot(o.vx,o.vy));o.vx*=k;o.vy*=k;kick()};o.el.addEventListener('pointerup',up);o.el.addEventListener('pointercancel',up)});
+// the headline: three words land as cut paper, the rest slides in, "everybody else" stays dull
+{const H=desk.querySelector('h1'),T=H.textContent,W=document.createElement('span'),mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},L=[];H.setAttribute('aria-label',T);W.setAttribute('aria-hidden','true');
+const put3=(box,t,f)=>[...t].forEach((c,k)=>{const i=mk('i');i.textContent=c;if(f)f(i,k);box.append(i);L.push({e:i,x:0,y:0,vx:0,vy:0})});let g=0,n=0,ty=0;
+T.split(' ').forEach((w,i)=>{const o=mk('span','wd'),s=mk('span'),d=i%2?1:-1;o.style.setProperty('--dx',d*(34+i%4*16)+'vw');s.style.setProperty('--fx',d*115+'vw');const cut=/^(websites|logos|branding)/i.test(w);
+if(cut){const t=mk('span','tg g'+g),m=w.match(/^(\w+)(\W*)$/);put3(t,m[1]);s.append(t);if(m[2])put3(s,m[2]);s.style.setProperty('--fr',d*50+'deg');s.style.setProperty('--fy',(g-1)*-160+'px');s.style.setProperty('--dl',.45+g++*.16+'s')}
+else if(/^(everybody|else)/.test(w)){s.className='dull';put3(s,w,(e)=>e.style.setProperty('--dl',1.75+ty++*.055+'s'))}
+else{put3(s,w);s.style.setProperty('--dl',.8+n++*.055+'s')}
+o.append(s);W.append(o,' ')});H.replaceChildren(W);
+its.forEach((o,i)=>o.el.style.setProperty('--pd',.75+i*.09+'s'));
+const logo=desk.querySelector('.logo'),pen=mk('img','pen');pen.src='star.png';pen.alt='';desk.append(pen);
+let ready=calm?0:1/0;const PATH=[.04,.6,.12,.2,.19,.62,.28,.2,.34,.62,.41,.42,.46,.9,.55,.42,.66,.1,.7,.6,.8,.45,.93,.14];
+logo.addEventListener('animationstart',()=>{ready=performance.now()+2900;const w=logo.offsetWidth,h=logo.offsetHeight,x=logo.offsetLeft-37,y=logo.offsetTop-32,K=[];for(let i=0;i<PATH.length;i+=2)K.push({translate:`${x+PATH[i]*w}px ${y+PATH[i+1]*h}px`,rotate:i*14+'deg',opacity:1,offset:PATH[i]*.68,easing:'ease-in-out'});
+K[0].offset=0;K.push({translate:`${x+w*1.02}px ${y-h*.1}px`,rotate:'420deg',opacity:1,offset:.76,easing:'ease-in'},{translate:`${desk.clientWidth+90}px ${y-h*.75}px`,rotate:'900deg',opacity:1,offset:1});pen.animate(K,{duration:2200})});
+// letters step away from the cursor, then wander home
+let px=-999,py=-999,raf=0,box=0;const at=()=>document.body.dataset.at==='home'&&performance.now()>ready;
+const meas=()=>{const r=H.getBoundingClientRect();box={l:r.left-90,r:r.right+90,t:r.top+scrollY-90,b:r.bottom+scrollY+90};L.forEach(o=>{const q=o.e.getBoundingClientRect();o.cx=q.left+q.width/2-o.x;o.cy=q.top+scrollY+q.height/2-o.y})};
+const step=()=>{let live=0;L.forEach(o=>{const dx=o.cx-px,dy=o.cy-py,d=Math.hypot(dx,dy)||1,R=105,f=d<R?(1-d/R)**1.6*46:0;o.vx+=(dx/d*f-o.x)*.11;o.vy+=(dy/d*f-o.y)*.11;o.vx*=.76;o.vy*=.76;o.x+=o.vx;o.y+=o.vy;if(Math.abs(o.vx)+Math.abs(o.vy)+(f?0:Math.abs(o.x)+Math.abs(o.y))>.08){live=1;o.e.style.translate=`${o.x.toFixed(2)}px ${o.y.toFixed(2)}px`;o.e.style.rotate=(o.x*.7).toFixed(1)+'deg'}else if(!f&&o.x){o.x=o.y=o.vx=o.vy=0;o.e.style.translate=o.e.style.rotate=''}});raf=live?requestAnimationFrame(step):0};
+const poke=(x,y)=>{if(calm||!at()||scrollY>innerHeight*.25)return;if(!box)meas();px=x;py=y+scrollY;const near=px>box.l&&px<box.r&&py>box.t&&py<box.b;if(!near)px=py=-999;if(!raf&&(near||L.some(o=>o.x)))raf=requestAnimationFrame(step)};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')poke(e.clientX,e.clientY)},{passive:true});document.documentElement.addEventListener('pointerleave',()=>poke(-999,-999));
+H.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){poke(e.clientX,e.clientY);setTimeout(()=>poke(-999,-999),320)}},{passive:true});
+addEventListener('resize',()=>{box=0});document.fonts.ready.then(()=>box=0);
+// every few seconds one letter strays by itself
+if(!calm)setInterval(()=>{if(!at()||document.hidden||raf||scrollY>innerHeight*.25)return;const o=L[Math.random()*(L.length-16)|0],a=Math.random()<.5?-1:1;o.e.animate([{translate:'0 0',rotate:'0deg'},{translate:`${a*14}px -34px`,rotate:a*50+'deg',offset:.25},{translate:`${a*52}px -46px`,rotate:a*150+'deg',offset:.5},{translate:`${a*30}px 10px`,rotate:a*280+'deg',offset:.78},{translate:'0 0',rotate:a*360+'deg'}],{duration:2300,easing:'ease-in-out'})},3600);
+// scrolling sends the words back out the sides
+if(!calm)addEventListener('scroll',()=>{const h=desk.offsetHeight;if(h)H.style.setProperty('--go',(Math.max(0,Math.min(1,(scrollY/h-.3)/.6))**1.5).toFixed(4));box=0},{passive:true})}
+
 // channels
 const CH=[['Redbud & Rye','lawn','#d4f45c','#12301f','d','Lawn care','Customers pick their yard size and see a price right away. Requests land in one list the owner can work through.'],['Maren','salon','#6d3d2c','#f6ece6','l','Hair salon','A lookbook up front, prices by hair length, and a visit builder that adds up time and cost before anyone calls.'],['Ninth Chair','barber','#e5391b','#140c0a','d','Barber shop',"Pick a barber, pick a time, done. A taken time can't be booked twice, and every appointment shows up by day."],['Slow Ember','restaurant','#2a130b','#fbe9cf','l','Restaurant','A full menu with pickup ordering. Orders move across a kitchen board from new to picked up.']];
 let ch=0;const tune=i=>{ch=i;const c=CH[i],s=$('chan').style;s.setProperty('--c',c[2]);s.setProperty('--t',c[3]);$('cd').src=c[1]+'.jpg';$('cd').alt=c[0]+' website on a computer';$('cm').src=c[1]+'-phone.jpg';$('cm').alt=c[0]+' website on a phone';const b=document.createElement('b');b.textContent=c[5];$('say').replaceChildren(b,c[6]);[...$('names').children].forEach((n,j)=>n.setAttribute('aria-pressed',j===i));ink()};
