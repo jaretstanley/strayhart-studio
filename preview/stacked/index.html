@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Stacked: you cut, it stacks"><meta property="og:description" content="First look at the new site."><meta property="og:image" content="https://strayhart.com/preview/stacked/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>Stacked: you cut, it stacks</title>
+<meta name="description" content="The app that answers your phone, fills your day and sets your taxes aside while your hands are busy.">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+:root{--ink:#0b0e0c;--green:#12c76f;--sky:#74c9ff;--orange:#ff8136;--yellow:#ffd53d;--pink:#ff9cc7;--white:#fff;--pad:clamp(20px,4.4vw,72px);--nav:76px}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;background:var(--ink);scroll-behavior:auto}
+body{font:500 18px/1.5 Archivo,"Helvetica Neue",sans-serif;color:var(--ink);background:var(--green);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.big{font-stretch:125%;font-weight:800;letter-spacing:-.045em;line-height:.93;text-wrap:balance}
+h1{font-size:clamp(46px,8.3vw,150px)}h2{font-size:clamp(36px,5.6vw,98px)}h3{font-size:clamp(23px,2.2vw,34px);line-height:1.05;letter-spacing:-.03em}
+p{max-width:36em;text-wrap:pretty}.lead{font-size:clamp(18px,1.5vw,24px);line-height:1.42}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.dark :focus-visible{outline-color:#fff}
+/* the bar: every piece of this site is one of the three in the logo */
+.bar{display:flex;align-items:center;gap:.8em;min-height:58px;padding:0 40px 0 26px;border-radius:999px 0 0 999px;clip-path:polygon(0 0,100% 0,calc(100% - 24px) 100%,0 100%);--c:#fff;background:var(--c);color:var(--ink);font-weight:700;white-space:nowrap}
+.bar.r{border-radius:0 999px 999px 0;clip-path:polygon(24px 0,100% 0,100% 100%,0 100%);padding:0 26px 0 42px}
+.bar.m{border-radius:999px;clip-path:none;padding:0 28px}
+.btn{border:0;cursor:pointer;text-decoration:none;display:inline-flex;font-size:18px;background:var(--ink);color:#fff;transition:padding .3s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{padding-right:62px}.bar.r.btn:hover{padding-right:26px}.btn.w{background:#fff;color:var(--ink)}
+/* nav */
+header{position:fixed;z-index:50;inset:0 0 auto;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:27px;font-weight:800;font-stretch:125%;letter-spacing:-.045em}
+.logo svg{height:36px;fill:currentColor}.logo{padding:7px 22px 7px 0;border-radius:99px;transition:background .2s,padding .2s}.sc .logo{background:var(--ink);color:#fff;padding-left:20px}
+nav{display:flex;gap:4px;align-items:center;background:var(--ink);color:#fff;border-radius:99px;padding:5px}
+nav a{text-decoration:none;font-size:16px;font-weight:600;padding:10px 17px;border-radius:99px;white-space:nowrap}
+nav a:hover{background:#2a2f2c}nav a[aria-current]{background:#fff;color:var(--ink)}
+nav a.go{background:var(--green);color:var(--ink)}
+#menu{display:none;border:0;background:var(--ink);width:56px;height:48px;border-radius:99px;cursor:pointer;place-items:center}#menu svg{height:22px;fill:#fff}
+#sheet{position:fixed;inset:0;z-index:49;background:var(--ink);display:none;flex-direction:column;justify-content:flex-end;gap:8px;padding:var(--nav) 20px 28px}
+#sheet.open{display:flex}#sheet a{min-height:82px;font-size:27px;font-stretch:125%;font-weight:800;letter-spacing:-.04em;text-decoration:none;animation:slide .5s cubic-bezier(.2,.9,.2,1) both}
+@keyframes slide{from{transform:translateX(-105%)}}
+/* pages */
+.page{display:none}.page.on{display:block}
+.hero{position:relative;min-height:max(100svh,680px);background:var(--green);overflow:hidden;padding:calc(var(--nav) + 4vh) var(--pad) 5vh;display:flex;flex-direction:column}
+.hero .man{position:absolute;right:0;bottom:0;height:100%;width:56vw;object-fit:cover;object-position:0 48%;transform:scaleX(-1);-webkit-mask:linear-gradient(to left,transparent 0,#000 4%);mask:linear-gradient(to left,transparent 0,#000 4%);mix-blend-mode:multiply;filter:grayscale(1) contrast(1.35) brightness(1.12)}
+.hero h1{position:relative;z-index:2}
+.hero .say{position:relative;z-index:2;margin-top:28px;max-width:25em}
+.hero .acts{position:relative;z-index:2;display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+#pile{position:absolute;z-index:3;right:var(--pad);bottom:5vh;width:min(47vw,760px);display:flex;flex-direction:column-reverse;gap:7px}
+#pile .bar{min-height:clamp(46px,6.4vh,60px);opacity:0;transform:translateY(-70vh);transition:transform .62s cubic-bezier(.3,1.25,.5,1),opacity .15s}
+#pile .bar{border:0;font-size:18px;text-align:left;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}#pile .bar.in{opacity:1;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r,0deg))}#pile .bar.drag{transition:none;cursor:grabbing;z-index:5}#pile .bar.gone{transition:transform .5s cubic-bezier(.5,0,.9,.5)}#pile .bar.reset{transition:none}#pile .bar.in:hover{--dx:-10px}#pile .bar.in.drag:hover{--dx:0px}
+#pile b{font-variant-numeric:tabular-nums;min-width:3.4em}#pile .how{font-weight:500;margin-left:auto;font-size:16px}#pile .bar .p{font-stretch:125%;font-weight:800}
+#pile .bar:nth-child(3n+1){width:88%}#pile .bar:nth-child(3n+2){width:100%}#pile .bar:nth-child(3n){width:88%;margin-left:12%}
+.total{position:relative;z-index:2;margin-top:auto;padding-top:30px;display:flex;align-items:flex-end;gap:20px}
+.total .n{font-size:clamp(54px,6.4vw,112px);font-variant-numeric:tabular-nums}
+.total button{border:0;background:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0;font-weight:600;font-size:16px;text-align:left}
+/* the stack */
+.scene{background:var(--ink);color:#fff;height:380vh;position:relative}
+.scene .pin{position:sticky;top:0;height:100svh;overflow:clip}
+.slice{position:absolute;inset:0;display:grid;place-items:center start;padding:0 var(--pad);font-size:clamp(50px,12.2vw,216px);will-change:transform}
+.slice.a{clip-path:polygon(0 0,100% 0,100% 38%,0 62%)}.slice.b{clip-path:polygon(0 62%,100% 38%,100% 100%,0 100%)}
+.blade{position:absolute;left:-10%;top:50%;width:120%;height:5px;background:var(--green);transform-origin:0 50%}
+.three{position:absolute;inset:var(--nav) 0 0;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto;gap:5vw;align-items:center}
+.three svg{height:min(72svh,46vw);overflow:visible}.three text{font:800 9.6px Archivo;font-stretch:125%;letter-spacing:-.04em;fill:var(--ink)}
+.three h2{display:grid}.three h2 span{grid-area:1/1}
+.stack{background:var(--ink);padding-top:1px;padding-bottom:12vh}
+.layer{position:sticky;top:calc(var(--nav) + var(--i)*62px);min-height:calc(100svh - var(--nav) - 124px);transform-origin:50% 0;overflow:clip;background:var(--c);border-radius:44px 44px 0 0;padding:0 var(--pad) 48px;margin-top:22vh}.layer:first-child{margin-top:0}
+.layer>.tab{height:62px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:18px}
+.layer .in{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;padding-top:4vh;align-items:center}
+.layer .lead{margin:24px 0 30px}
+.demo{display:flex;flex-direction:column;gap:8px}
+.demo .bar{min-height:66px;font-size:clamp(16px,1.35vw,21px)}
+.hair{position:relative;height:420vh;background:var(--pink)}
+.hair .pin{position:sticky;top:0;height:100svh;overflow:clip;display:flex;flex-direction:column;justify-content:center;padding:var(--nav) var(--pad) 3vh}
+.hair h2{font-size:min(8vw,16.5svh);line-height:1.34;letter-spacing:-.05em;white-space:nowrap;text-wrap:nowrap;font-weight:900}.hair h2 span{display:inline-block}.hair h2 br+span{margin-right:.22em}
+.hair .tale{font-size:clamp(18px,1.75vw,27px);line-height:1.38;font-weight:600;max-width:44em;margin-top:3.2vh;padding:1.4vh 0}
+.hair canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:none}
+#clip{position:absolute;left:0;top:0;width:clamp(76px,8.4vw,132px);pointer-events:none;z-index:3;will-change:transform}
+.hair .yours{position:absolute;right:var(--pad);top:calc(var(--nav) + 14px);z-index:4;display:flex;gap:7px;opacity:0;transform:translateX(120%);transition:opacity .3s,transform .6s cubic-bezier(.2,.9,.2,1)}.hair .yours.on{opacity:1;transform:none}
+.end{background:var(--ink);color:#fff;padding:14vh var(--pad) 40px;overflow:hidden}
+.end .stay{display:flex;flex-direction:column;gap:12px;margin:40px 0 70px}
+.end .stay .bar{min-height:clamp(74px,12.5vw,190px);font-size:clamp(40px,9vw,140px);font-stretch:125%;font-weight:800;letter-spacing:-.05em;padding:0 .7em;text-decoration:none;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.end .stay .bar:nth-child(1){margin-left:12%}.end .stay .bar:nth-child(3){margin-right:12%}
+.end .stay .bar{translate:var(--x,0) 0}.end .stay:hover .bar:nth-child(1){transform:translateX(-6%)}.end .stay:hover .bar:nth-child(3){transform:translateX(6%)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:16px}
+/* inner pages */
+.top{min-height:100svh;padding:calc(var(--nav) + 7vh) var(--pad) 9vh;background:var(--c)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start;margin-top:7vh}
+.pick{display:flex;flex-direction:column;gap:7px}.pick button{border:0;cursor:pointer;text-align:left;font-size:20px;min-height:68px;background:#fff;transition:background .2s,color .2s}
+.pick button:nth-child(1){margin-left:9%}.pick button:nth-child(3){margin-right:9%}.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+.talk{min-height:430px;display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.talk div{max-width:88%;padding:15px 24px;background:#fff;border-radius:28px 28px 28px 0;font-size:19px;line-height:1.35;animation:pop .4s cubic-bezier(.2,1.2,.4,1) both}
+.talk div.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:28px 28px 0 28px}
+.talk div.done{align-self:stretch;max-width:none;background:var(--green);border-radius:99px;font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(22px)}}
+.facts{overflow:clip;background:#fff;padding:13vh var(--pad)}.facts.pic{display:grid;grid-template-columns:.8fr 1.2fr;gap:6vw;align-items:start}.facts.pic>img{width:100%;border-radius:44px 0 44px 44px;aspect-ratio:3/4;object-fit:cover}
+.facts ul{list-style:none;padding:0;margin-top:44px}.facts li{padding:24px 0;border-top:3px solid var(--ink);display:grid;grid-template-columns:1fr 1.15fr;gap:24px}
+.day{display:flex;flex-direction:column;gap:7px}.day .row{display:grid;grid-template-columns:5.4em 1fr;align-items:center;font-weight:700;font-variant-numeric:tabular-nums}
+.hole{min-height:58px;border-radius:99px;background:rgba(11,14,12,.13);display:flex;align-items:center;padding:0 26px;font-weight:600}
+.day .new{animation:slide2 .7s cubic-bezier(.2,1.1,.3,1) both}@keyframes slide2{from{transform:translateX(70%);opacity:0}}
+.sum{font-size:clamp(60px,8vw,132px);font-variant-numeric:tabular-nums;margin:26px 0 22px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:58px;background:var(--ink);border-radius:99px;padding:0 8px;cursor:grab}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:84px;height:42px;border-radius:99px;background:var(--yellow)}
+input[type=range]::-moz-range-thumb{width:84px;height:42px;border:0;border-radius:99px;background:var(--yellow)}
+.cash .bar{min-height:92px;font-size:clamp(17px,1.5vw,23px);transition:width .25s;justify-content:space-between;min-width:min(100%,330px)}
+.cash .bar b{font-size:1.5em;font-stretch:125%;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.dates{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:44px}.dates .bar{min-height:110px;font-size:clamp(20px,2.3vw,36px);font-stretch:125%;font-weight:800;justify-content:center}
+.plans{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:7vh}
+.plan{padding:44px;border-radius:44px 0 44px 44px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:20px}.plan:last-child{border-radius:44px 44px 44px 0;background:var(--ink);color:#fff}
+.plan .cost{font-size:clamp(48px,6vw,96px)}.plan .cost small{font-size:20px;letter-spacing:0;font-stretch:100%}.plan .btn{margin-top:auto}
+details{border-top:3px solid var(--ink);padding:22px 0}summary{cursor:pointer;font-size:22px;font-weight:700}details p{margin-top:12px}
+form{display:flex;flex-direction:column;gap:9px}form label{font-weight:700}
+form input,form select{width:100%;min-height:70px;border:0;border-radius:99px;background:#fff;padding:0 28px;font-size:20px;margin:6px 0 10px;appearance:none}
+form .btn{min-height:70px;font-size:21px;align-self:flex-start}
+.note{font-size:16px}
+#wipe{position:fixed;inset:0;overflow:clip;z-index:60;pointer-events:none;display:grid;grid-template-rows:repeat(3,1fr);visibility:hidden}#wipe.on{visibility:visible}
+#wipe span{background:var(--c);width:124vw;margin:0 -12vw;clip-path:polygon(6vw 0,100% 0,calc(100% - 6vw) 100%,0 100%);transform:translateX(-112%)}
+.page h1 .w{display:inline-block;overflow:clip;overflow-clip-margin:.12em;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}.page h1 .w>span{display:inline-block;animation:up .8s cubic-bezier(.15,.9,.2,1) both;animation-delay:calc(var(--k)*70ms + .1s)}@keyframes up{from{transform:translateY(115%) skewY(8deg)}}
+.go .rv{opacity:0;transform:translateX(var(--from,-70px));transition:opacity .5s,transform .8s cubic-bezier(.15,.9,.2,1)}.go .rv.seen{opacity:1;transform:none}
+.go .facts.pic>img{clip-path:polygon(0 0,0 0,-20% 100%,0 100%);transition:clip-path 1s cubic-bezier(.2,.8,.2,1)}.go .facts.pic>img.seen{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}
+.opts{display:flex;flex-wrap:wrap;gap:7px;align-self:stretch;animation:pop .4s both}.opts button{border:0;cursor:pointer;background:var(--green);font-size:18px;min-height:56px}.opts button:hover,button.hole:hover{background:#fff}
+button.hole{border:0;cursor:pointer;text-align:left;width:100%}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;margin-bottom:13vh}.calc .lead{margin:22px 0}.cuts{display:flex;flex-direction:column-reverse;gap:7px;min-height:320px}.cuts .bar{min-height:72px;font-size:21px;animation:drop .5s cubic-bezier(.3,1.25,.5,1) both}.cuts .bar:nth-child(3n+1){margin-right:9%}.cuts .bar:nth-child(3n){margin-left:9%}@keyframes drop{from{transform:translateY(-240px);opacity:0}}
+#sl{--yellow:var(--pink)}
+@media(max-width:1020px){nav{display:none}#menu{display:grid}}
+@media(max-width:820px){
+ :root{--nav:68px}.logo{font-size:24px}
+ .hero{min-height:0;padding-bottom:26px}.hero .man{width:100%;height:58%;object-position:0 0;-webkit-mask:linear-gradient(transparent 0,#000 24%);mask:linear-gradient(transparent 0,#000 24%)}
+ .hero .say{max-width:19em}#pile{position:relative;right:auto;bottom:auto;width:100%;margin-top:44px;min-height:510px;justify-content:flex-start}
+ #pile .bar{font-size:16px;padding-left:20px;gap:.6em}#pile .how{font-size:16px}#pile .bar:nth-child(n){width:96%}#pile .bar:nth-child(3n){margin-left:4%}#pile .bar:nth-child(3n+2){width:100%}
+ .total{order:9;color:#fff;margin-top:0;padding-top:20px}
+ .layer{min-height:0;border-radius:32px 32px 0 0;top:calc(var(--nav) + var(--i)*52px)}.layer>.tab{height:52px}.layer .in,.split,.facts.pic,.plans{grid-template-columns:1fr}.layer .in{gap:26px}
+ .facts li{grid-template-columns:1fr;gap:8px}.dates{grid-template-columns:1fr 1fr}.plan{padding:30px 24px}
+ .day .row{grid-template-columns:4.3em 1fr}.bar{padding:0 34px 0 20px;font-size:16px}.hole{padding:0 20px}
+ .demo .bar{min-height:58px;font-size:16px}#pile .bar{font-size:16px;transform:translateY(-190px)}.three{grid-template-columns:1fr;align-content:center;gap:64px}.three svg{height:auto;width:min(78vw,46svh)}.slice{font-size:15.4vw}.scene{height:330vh}.layer{margin-top:14vh}.calc{grid-template-columns:1fr;gap:30px}.hair{height:460vh}.hair h2{font-size:min(14.2vw,12svh);line-height:1.3}.hair h2 .l3{display:block}.hair .tale{margin-top:2vh}.hair .yours{top:auto;bottom:18px}.xs{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hair{height:auto}.hair .pin{position:static;height:auto;padding-block:14vh}.hair canvas,.hair #clip,.hair .yours{display:none}.scene{height:auto;padding:14vh 0}.scene .pin{position:static;height:auto}.slice.b,.blade,.three h2 span:last-child{display:none}.slice.a{position:static;clip-path:none;padding-bottom:8vh}.three{position:static}*,*:before{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><a class="logo" href="#home" aria-label="Stacked home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 119"><path d="M31.5 0H104L89 35H31.5A17.5 17.5 0 0 1 31.5 0ZM19.5 42H84.5A17.5 17.5 0 0 1 84.5 77H19.5A17.5 17.5 0 0 1 19.5 42ZM15 84H72.5A17.5 17.5 0 0 1 72.5 119H0Z"/></svg>Stacked</a>
+<nav aria-label="Main"><a href="#milo">Front desk</a><a href="#day">Full day</a><a href="#taxes">Taxes</a><a href="#pricing">Pricing</a><a class="go" href="#start">Get early access</a></nav>
+<button id="menu" aria-label="Menu" aria-expanded="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 119"><path d="M31.5 0H104L89 35H31.5A17.5 17.5 0 0 1 31.5 0ZM19.5 42H84.5A17.5 17.5 0 0 1 84.5 77H19.5A17.5 17.5 0 0 1 19.5 42ZM15 84H72.5A17.5 17.5 0 0 1 72.5 119H0Z"/></svg></button></header>
+<div id="sheet"><a class="bar" style="--c:var(--sky);margin-left:8%" href="#milo">Front desk</a><a class="bar m" style="--c:var(--orange);animation-delay:.05s" href="#day">Full day</a><a class="bar m" style="--c:var(--yellow);animation-delay:.1s" href="#taxes">Taxes</a><a class="bar m" style="--c:var(--pink);animation-delay:.15s" href="#pricing">Pricing</a><a class="bar r" style="--c:var(--green);margin-right:8%;animation-delay:.2s" href="#start">Get early access</a></div>
+<div id="wipe" aria-hidden="true"><span></span><span></span><span></span></div>
+<main>
+<section class="page" id="home">
+ <div class="hero"><img class="man" src="img/cut.jpg" alt="A barber lining up a client with clippers">
+  <h1>You cut.<br>It stacks.</h1>
+  <p class="lead say">Stacked is the app that answers your phone, fills your day and sets your taxes aside while your hands are busy.</p>
+  <div class="acts"><a class="bar btn" href="#start">Get early access</a></div>
+  <div id="pile" aria-label="An example day filling up"></div>
+  <div class="total"><div><div class="big n" id="n">$0</div><p style="font-weight:700;margin-bottom:2px" id="hint">Toss one out. Milo fills it.</p><button id="again">Run the day again</button></div></div>
+ </div>
+ <div class="scene dark" id="scene"><div class="pin"><h2 class="slice a">Barbering is one job.</h2><div class="slice b big" aria-hidden="true">Barbering is one job.</div><div class="blade"></div>
+  <div class="three"><h2><span>Running the chair is three more.</span><span>So hand those over.</span></h2><svg viewBox="0 0 104 119" role="img" aria-label="The phone, the gaps, the taxes">
+  <g><path fill="#74c9ff" d="M31.5 0H104L89 35H31.5A17.5 17.5 0 0 1 31.5 0Z"/><text x="28" y="21">The phone</text></g>
+  <g><path fill="#ff8136" d="M19.5 42H84.5A17.5 17.5 0 0 1 84.5 77H19.5A17.5 17.5 0 0 1 19.5 42Z"/><text x="19" y="63">The gaps</text></g>
+  <g><path fill="#ffd53d" d="M15 84H72.5A17.5 17.5 0 0 1 72.5 119H0Z"/><text x="19" y="105">The taxes</text></g></svg></div></div></div>
+ <div class="stack">
+  <article class="layer" style="--c:var(--sky);--i:0"><div class="tab"><span>The phone</span><span>Milo's got it</span></div><div class="in"><div><h2>He picks up. You don't put the clippers down.</h2><p class="lead">Milo is your AI front desk. He answers calls, texts and Instagram DMs, day or night, and books people into times you really have open.</p><a class="bar btn" href="#milo">Watch Milo work</a></div>
+   <div class="demo"><div class="bar" style="margin-left:10%">3:12 &nbsp;Missed call, mid-fade</div><div class="bar m">"Hey, it's Milo. Want a time this week?"</div><div class="bar r" style="margin-right:10%;--c:var(--green)">Booked. Friday 11:00, taper, $40</div></div></div></article>
+  <article class="layer" style="--c:var(--orange);--i:1"><div class="tab"><span>The gaps</span><span>Filled</span></div><div class="in"><div><h2>Somebody cancels. Somebody else sits down.</h2><p class="lead">When a spot opens, Stacked texts your waitlist and the regulars who are due. First one to book gets the chair.</p><a class="bar btn" href="#day">Fill a day</a></div>
+   <div class="demo"><div class="hole" style="min-height:66px;margin-left:10%">2:30 &nbsp;Open</div><div class="bar m">6 regulars are due. Text them?</div><div class="bar r" style="margin-right:10%;--c:var(--green)">Kevin took 2:30</div></div></div></article>
+  <article class="layer" style="--c:var(--yellow);--i:2"><div class="tab"><span>The taxes</span><span>Set aside</span></div><div class="in"><div><h2>April shouldn't jump you.</h2><p class="lead">Every time you get paid, a share for federal and state taxes gets set aside. What's left is yours to spend.</p><a class="bar btn" href="#taxes">Try your numbers</a></div>
+   <div class="demo"><div class="bar" style="margin-left:10%;--c:var(--green)">$964.50 &nbsp;yours</div><div class="bar m">$257.20 &nbsp;federal, set aside</div><div class="bar r" style="margin-right:32%">$64.30 &nbsp;state</div></div></div></article>
+ </div>
+ <div class="hair" id="hair"><div class="pin"><h2 aria-label="Made by a barber. Between fades."><span class="l">Made by</span><br><span class="l">a barber.</span><br><span class="l l3">Between</span><span class="l l3">fades.</span></h2>
+  <p class="tale l">Stacked was built by a working barber in Yukon, Oklahoma who got tired of texting clients back between cuts and watching cancellations go unfilled. So it runs with one hand, and it works on your day off.</p>
+  <canvas aria-hidden="true"></canvas>
+  <svg id="clip" viewBox="0 0 100 230" aria-hidden="true"><path d="M10 0h7v15h7V0h7v15h7V0h7v15h7V0h7v15h7V0h7v15h7V0h7v15h7V0h3v26H10z" fill="#c9d0cc"/><path d="M8 24h84l-7 26H15z" fill="#8c9590"/><path d="M14 48h72q8 60-2 112-5 66-34 66t-34-66Q6 108 14 48z" fill="#fff"/><path d="M24 62h52q4 20 2 34H22q-2-14 2-34z" fill="#e4e9e6"/><rect x="40" y="108" width="20" height="46" rx="10" fill="#0b0e0c"/><rect x="43" y="111" width="14" height="20" rx="7" fill="#12c76f"/></svg>
+  <div class="yours"><span class="bar m" style="--c:var(--green)">Your turn.<span class="xs">Get the edges.</span></span><button class="bar r btn w" id="grow">Grow it back</button></div></div></div>
+</section>
+
+<section class="page" id="milo"><div class="top" style="--c:var(--sky)"><h1>Milo gets the phone.</h1>
+ <div class="split"><div><p class="lead" style="margin-bottom:30px">Pick one, then answer him like a client would.</p><div class="pick" id="pick"><button class="bar" aria-pressed="true">A text at 11 PM</button><button class="bar m" aria-pressed="false">A call while you're mid-fade</button><button class="bar r" aria-pressed="false">A DM on Instagram</button></div></div><div class="talk" id="talk" aria-live="polite"></div></div></div>
+ <div class="facts pic"><img src="img/milo.jpg" alt="A barber blending a fade with clippers and a comb"><div><h2>He works by your rules.</h2><ul>
+ <li><h3>Only real open times</h3><p>He books from your calendar, so nobody gets double-booked.</p></li><li><h3>Your hours, your breaks</h3><p>Deposits and your cancel window too. He sticks to what you set.</p></li><li><h3>He knows when to get you</h3><p>If something is unusual, or a caller asks for you, he hands it over.</p></li><li><h3>He's included</h3><p>Milo comes with Stacked. He isn't an add-on.</p></li></ul></div></div></section>
+
+<section class="page" id="day"><div class="top" style="--c:var(--orange)"><h1>No dead chairs.</h1>
+ <div class="split"><div><p class="lead">It's Tuesday morning and three spots just opened up. Tap one, or let Milo take all three.</p><div class="big sum" id="daysum">$115</div><p style="margin-bottom:28px" id="dayline">booked so far today</p><button class="bar btn" id="fill">Fill my open spots</button><p class="note" style="margin-top:18px">Example day with example prices.</p></div><div class="day" id="board"></div></div></div>
+ <div class="facts pic"><img src="img/day.jpg" alt="The back of a fresh taper in the chair" style="object-position:70% 50%"><div><h2>Regulars, right on time.</h2><ul>
+ <li><h3>"You're due"</h3><p>Stacked knows how often each regular comes in and texts them when it's time.</p></li><li><h3>One tap or none</h3><p>Send it yourself, or let Milo fill spots on his own.</p></li><li><h3>Never annoying</h3><p>Only clients who said yes to texts get them, and never overnight.</p></li><li><h3>No-shows cost them</h3><p>Ask for a deposit or a card on file. Fees only happen if you turn them on.</p></li></ul></div></div></section>
+
+<section class="page" id="taxes"><div class="top" style="--c:var(--yellow)"><h1>Tax money, already put away.</h1>
+ <div class="split"><div><label class="lead" for="wk">What did you make this week?</label><div class="big sum" id="wkn">$1,286</div><input type="range" id="wk" min="300" max="3500" step="1" value="1286"><p class="note" style="margin-top:20px">Example using 20% federal and 5% state. What you owe depends on you.</p></div>
+ <div class="day cash" id="cash"><div class="bar" style="--c:var(--green)"><span>Yours</span><b></b></div><div class="bar m"><span>Federal</span><b></b></div><div class="bar r" style="--c:var(--pink)"><span>State</span><b></b></div></div></div></div>
+ <div class="facts"><h2>Know the date. Have the money.</h2><p class="lead" style="margin-top:24px">These are the 2027 due dates for federal quarterly payments. Stacked shows you what to set aside and when each one is due.</p><div class="dates"><div class="bar" style="--c:var(--sky)">Jan 15</div><div class="bar m" style="--c:var(--orange)">Apr 15</div><div class="bar m" style="--c:var(--yellow)">Jun 15</div><div class="bar r" style="--c:var(--pink)">Sep 15</div></div>
+ <ul><li><h3>Paid every week</h3><p>Your money goes to your bank weekly, or daily if you'd rather.</p></li><li><h3>See it all at once</h3><p>What you made, your tips, your best days and what's set aside.</p></li></ul></div></section>
+
+<section class="page" id="pricing"><div class="top" style="--c:var(--pink)"><h1>Milo pays for himself.</h1><p class="lead" style="margin-top:28px">If he books less than your plan costs in a month, your next month is free. It happens automatically.</p>
+ <div class="plans"><div class="plan"><h3>Pro, for your chair</h3><div class="big cost">$79.99<small> a month</small></div><p class="lead">Milo, your own number, open spots filled, "you're due" texts, checkout and taxes set aside.</p><p class="bar m" style="--c:var(--green);white-space:normal;padding:12px 26px">Founders pay $49.99 a month for life. 25 spots.</p><a class="bar btn" href="#start">Get early access</a></div>
+ <div class="plan dark"><h3>Shop, for every chair</h3><div class="big cost">$249.99<small> a month</small></div><p class="lead">Everything in Pro for up to 10 barbers, then $25 each. Adds the whole-shop calendar, walk-in line and booth rent.</p><a class="bar btn w" href="#start">Get early access</a></div></div></div>
+ <div class="facts"><div class="calc"><div><h2 id="cn">2 cuts cover it.</h2><p class="lead">What do you charge for a cut? <b id="cp">$40</b></p><input id="sl" type="range" min="20" max="90" step="5" value="40" aria-label="Your price for a cut"><p class="note" style="margin-top:18px">Based on Pro at $79.99 a month.</p></div><div class="cuts" id="cuts"></div></div><h2>Straight answers.</h2><div style="margin-top:44px"><details open><summary>Do you take a cut of my sales?</summary><p>No. You pay Stripe's card fees at cost, and that's it.</p></details><details><summary>Will my price go up?</summary><p>No. Your price is locked for as long as you stay.</p></details><details><summary>Is there a contract?</summary><p>No. Every plan starts with 14 days free, and you can cancel anytime.</p></details><details><summary>Can I bring my clients over?</summary><p>Yes. Upload your list from Squire, Booksy, Vagaro, Square or a spreadsheet.</p></details><details><summary>Do I need a card reader?</summary><p>No. Take cards, Apple Pay and Google Pay right at the chair.</p></details></div></div></section>
+
+<section class="page" id="start"><div class="top" style="--c:var(--green)"><h1>Save your chair.</h1><div class="split"><p class="lead">Stacked is coming soon to the App Store. Get on the list and you'll hear the minute it's ready. No card needed.</p>
+ <form id="f"><label>Your name<input name="n" autocomplete="name" required></label><label>Your email<input name="e" type="email" autocomplete="email" required></label><label>How do you work?<select><option>One chair</option><option>I rent a booth</option><option>I own a shop</option></select></label><button class="bar btn">Put me on the list</button><p class="lead" id="ok" role="status"></p></form></div></div></section>
+</main>
+<footer class="end dark"><a href="#start" class="stay" style="text-decoration:none" aria-label="Stay stacked. Get early access"><span class="bar" style="--c:var(--sky)">Stay</span><span class="bar m" style="--c:var(--yellow)">stacked.</span><span class="bar r" style="--c:var(--green)">Get in</span></a><div class="foot"><span>Stacked. Yukon, Oklahoma.</span><span>Site by Strayhart Studio</span></div></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches,usd=(n,d=0)=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+let T=[],later=(f,t)=>T.push(setTimeout(f,still?0:t)),stop=()=>{T.forEach(clearTimeout);T=[]};
+const D=[['9:30','Fade',40,'text','--white'],['10:15','Taper',40,'call','--yellow'],['11:00','Fade + beard',55,'DM','--sky'],['1:00','Haircut',35,'filled a gap','--orange'],['1:45','Fade',40,'text','--pink'],['2:30','Taper',40,"you're due",'--white'],['3:15','Fade + beard',55,'call','--yellow']];
+function count(el,a,b,t=450){if(still){el.textContent=usd(b);return}const s=performance.now();(function f(n){const k=Math.max(0,Math.min(1,(n-s)/t));el.textContent=usd(Math.round(a+(b-a)*k));if(k<1)requestAnimationFrame(f)})(s)}
+let cash=0,seeing=null;const money=n=>{count($('#n'),cash,cash=n)};
+const face=(d,how)=>`<b>${d[0]}</b><span>${d[1]}</span><span class="how">${how||d[3]}</span><span class="p">$${d[2]}</span>`;
+function run(){stop();cash=0;$('#n').textContent='$0';$('#hint').textContent='Toss one out. Milo fills it.';const p=$('#pile');p.innerHTML='';D.forEach((d,i)=>{const b=document.createElement('button');b.className='bar '+['','m','r'][i%3];b.style.setProperty('--c',`var(${d[4]})`);b.innerHTML=face(d);b.setAttribute('aria-label',`Cancel ${d[0]} ${d[1]}`);p.append(b);toss(b,d);b.d=d});const fill=()=>[...p.children].forEach((b,i)=>later(()=>{b.classList.add('in');money(cash+b.d[2])},400+i*330));if(seeing)seeing.disconnect();if(still||innerWidth>820)return fill();seeing=new IntersectionObserver(es=>{if(es[0].isIntersecting){seeing.disconnect();fill()}},{rootMargin:'0px 0px -58% 0px'});seeing.observe(p)}
+function cancel(b,d,dir){if(b.busy||!b.classList.contains('in'))return;b.busy=1;b.classList.remove('drag');b.classList.add('gone');b.style.setProperty('--dx',dir*120+'vw');b.style.setProperty('--r',dir*14+'deg');money(cash-d[2]);$('#hint').textContent=d[0]+' canceled. Milo is on it.';
+ later(()=>{b.classList.add('reset');b.classList.remove('gone','in');['--dx','--dy','--r'].forEach(v=>b.style.removeProperty(v));b.style.setProperty('--c','var(--white)');b.innerHTML=face(d,'by Milo');b.offsetWidth;b.classList.remove('reset');b.classList.add('in');money(cash+d[2]);$('#hint').textContent=d[0]+' is booked again. You kept cutting.';b.busy=0},950)}
+function toss(b,d){let x,y,on=false,far=0;b.onpointerdown=e=>{if(b.busy)return;on=true;far=0;x=e.clientX;y=e.clientY;b.setPointerCapture(e.pointerId)};b.onpointermove=e=>{if(!on)return;const dx=e.clientX-x,dy=e.pointerType=='mouse'?e.clientY-y:0;far=Math.max(far,Math.hypot(dx,dy));if(far>6)b.classList.add('drag');b.style.setProperty('--dx',dx+'px');b.style.setProperty('--dy',dy+'px');b.style.setProperty('--r',dx/28+'deg')};
+ const up=e=>{if(!on)return;on=false;const dx=e.clientX-x;b.classList.remove('drag');if(e.type=='pointerup'&&Math.hypot(dx,e.clientY-y)>80)return cancel(b,d,dx<0?-1:1);['--dx','--dy','--r'].forEach(v=>b.style.removeProperty(v))};b.onpointerup=up;b.onpointercancel=up;b.onclick=()=>{if(far<=6)cancel(b,d,1)}}
+$('#again').onclick=run;
+const C=[{q:'You got anything Saturday? Need a fade',m:"Hey, it's Milo at Morgan's Chair. I've got these open Saturday.",o:['10:00','1:15','2:30'],d:t=>`Booked. Saturday ${t}, fade, $40`},{q:'Missed call, 3:12 PM',m:"Hey, it's Milo at Morgan's Chair. Sorry we missed you. Want one of these?",o:['Friday 11:00','Friday 3:30','Saturday 9:00'],d:t=>`Booked. ${t}, taper, $40`},{q:'bro this cut is clean. how do I get in',m:"Appreciate it! I'm Milo, I run the books. When works?",o:['Tomorrow 4:00','Thursday 12:00'],d:t=>`Booked. ${t}, fade + beard, $55`}];
+function say(t,c){const d=document.createElement('div');d.className=c||'';d.textContent=t;$('#talk').append(d);return d}
+function talk(i){stop();const c=C[i];$$('#pick button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));$('#talk').innerHTML='';later(()=>say(c.q),150);later(()=>say(c.m,'me'),950);later(()=>{const o=document.createElement('div');o.className='opts';o.style.cssText='background:none;padding:0;max-width:none;border-radius:0';c.o.forEach((t,k)=>{const b=document.createElement('button');b.className='bar '+['','m','r'][k==c.o.length-1?2:k];b.textContent=t;b.onclick=()=>{o.remove();say(t);later(()=>say('Got you. See you then.','me'),700);later(()=>say(c.d(t),'done'),1300)};o.append(b)});$('#talk').append(o)},1700)}
+$$('#pick button').forEach((b,i)=>b.onclick=()=>talk(i));
+const B=[['9:30','Marcus, fade',40],['10:15',0,40,'Kevin, fade'],['11:00','Dre, haircut',35],['1:00',0,55,'Luis, fade + beard'],['1:45','Tyler, taper',40],['2:30',0,40,'Sam, taper']];
+let got=0,sum=115;
+function board(){stop();got=0;sum=115;$('#daysum').textContent='$115';$('#dayline').textContent='booked so far today';$('#fill').textContent='Fill my open spots';$('#board').innerHTML=B.map((b,i)=>`<div class="row"><span>${b[0]}</span>${b[1]?`<div class="bar m">${b[1]}<span style="margin-left:auto">$${b[2]}</span></div>`:`<button class="hole" data-i="${i}">Open. Tap to fill</button>`}</div>`).join('');$$('#board .hole').forEach(h=>h.onclick=()=>seat(h))}
+function seat(h){if(!h.isConnected)return;const b=B[h.dataset.i],d=document.createElement('div');d.className='bar new '+['','m','r'][got%3];d.style.setProperty('--c','var(--green)');d.innerHTML=`${b[3]}<span style="margin-left:auto">$${b[2]}</span>`;h.replaceWith(d);got++;count($('#daysum'),sum,sum+=b[2]);$('#dayline').textContent=got==3?'Full day. You never touched your phone.':b[3].split(',')[0]+' took '+b[0];if(got==3)$('#fill').textContent='Start over'}
+$('#fill').onclick=()=>{if(got==3)return board();$('#dayline').textContent='Texting 6 regulars who are due...';$$('#board .hole').forEach((h,k)=>later(()=>seat(h),600+k*800))};
+let cutsN=0;function calc(){const p=+$('#sl').value,n=Math.ceil(79.99/p);$('#cp').textContent='$'+p;$('#cn').textContent=n==1?'1 cut covers it.':n+' cuts cover it.';const box=$('#cuts');while(box.children.length>n)box.lastChild.remove();while(box.children.length<n){const i=box.children.length,b=document.createElement('div');b.className='bar '+['','m','r'][i%3];b.style.setProperty('--c',`var(--${['green','sky','orange','yellow'][i%4]})`);box.append(b)}[...box.children].forEach((b,i)=>b.innerHTML=`Booked by Milo<span style="margin-left:auto">$${p}</span>`)}$('#sl').oninput=calc;
+function tax(){const v=+$('#wk').value;$('#wkn').textContent=usd(v);[.75,.2,.05].forEach((s,i)=>{const b=$$('#cash .bar')[i];b.style.width=[100,62,44][i]*(.62+.38*v/3500)+'%';b.querySelector('b').textContent=usd(v*s,2)})}$('#wk').oninput=tax;
+$('#f').onsubmit=e=>{e.preventDefault();$('#ok').textContent="Looks good. This is a preview, so nothing was sent."};
+const sheet=o=>{$('#sheet').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';ink()};$('#menu').onclick=()=>sheet(!$('#sheet').classList.contains('open'));
+const ease=t=>1-Math.pow(1-t,3),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(p,a,b)=>cl((p-a)/(b-a));
+function ink(){document.querySelector('header').classList.toggle('sc',scrollY>30||$('#sheet').classList.contains('open'))}
+/* everything here follows the scroll */
+const scene=$('#scene'),sa=$('.slice.a'),sb=$('.slice.b'),blade=$('.blade'),gs=$$('.three g'),caps=$$('.three h2 span'),layers=$$('.layer'),man=$('.man'),end=$('.end');
+function move(){ink();if(still)return;const H=innerHeight,W=innerWidth,home=$('#home').classList.contains('on');
+ if(home){const y=scrollY;if(y<H*1.6){man.style.translate=`0 ${y*.16}px`;$('.hero h1').style.translate=`${-y*.22}px 0`;$$('#pile .bar').forEach((b,i)=>b.style.translate=W>820?`${(i%2?1:-1)*y*(.1+i*.035)}px 0`:'')}
+  const p=cl(-scene.getBoundingClientRect().top/(scene.offsetHeight-H)),cut=seg(p,.06,.2),open=Math.pow(seg(p,.19,.38),1.7);
+  const ang=-Math.atan(H*.24/W);blade.style.transform=`translateY(${H*.12}px) rotate(${ang}rad) translateX(${-W*.02}px) scaleX(${cut*1.1})`;blade.style.opacity=1-seg(p,.22,.3);
+  sa.style.transform=`translate(${open*W*.35}px,${-open*H*.8}px) rotate(${open*-5}deg)`;sb.style.transform=`translate(${-open*W*.35}px,${open*H*.8}px) rotate(${open*-5}deg)`;sa.style.visibility=sb.style.visibility=open>=1?'hidden':'';
+  gs.forEach((g,i)=>{const e=ease(seg(p,.29+i*.07,.45+i*.07)),out=seg(p,.72,.82),dir=i%2?-1:1;g.setAttribute('transform',`translate(${dir*(1-e)*(W>820?330:200)} ${(i-1)*(1-out)*7})`)});
+  const c1=seg(p,.34,.44)*(1-seg(p,.68,.72)),c2=seg(p,.73,.8);caps[0].style.cssText=`opacity:${c1};transform:translateY(${(1-seg(p,.34,.44))*60}px)`;caps[1].style.cssText=`opacity:${c2};transform:translateY(${(1-c2)*60}px)`;
+  layers.forEach((l,i)=>{const top=parseFloat(getComputedStyle(l).top),t=l.getBoundingClientRect().top,e=ease(cl(1-(t-top)/(H*.8)));l.querySelectorAll('.demo>*').forEach((b,k)=>b.style.translate=`${(k%2?1:-1)*(1-seg(e,.25+k*.12,.75+k*.12))*60}vw 0`);const nx=layers[i+1];if(nx){const q=cl(1-(nx.getBoundingClientRect().top-top)/H);l.style.transform=`scale(${1-q*.05})`}});
+  hair.scroll()}
+ const er=end.getBoundingClientRect();$$('.stay .bar').forEach((b,i)=>{const e=ease(seg((H-er.top)/Math.min(H,er.height),.2+i*.1,.72+i*.1));b.style.setProperty('--x',(i%2?1:-1)*(1-e)*110+'vw')})}
+let tick=0;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;move()})},{passive:true});addEventListener('resize',move);
+/* a head of hair over the story. scrolling runs the clippers, and so can you */
+const hair=(()=>{const box=$('#hair'),pin=box.querySelector('.pin'),cv=box.querySelector('canvas'),cx=cv.getContext('2d'),clip=$('#clip'),yours=box.querySelector('.yours');
+ let W=0,H=0,N=0,X,Y,A,L,Z,own,passes=[],bits=[],p=0,raf=0,hand=null,last=null,head=null;
+ const noise=(x,y)=>{const n=Math.sin(x*12.9898+y*78.233)*43758.5453;return n-Math.floor(n)};
+ function size(){const w=pin.clientWidth,h=pin.clientHeight;if(!w||w==W&&Math.abs(h-H)<90&&N)return;W=w;H=h;const d=Math.min(devicePixelRatio||1,1.5);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  const gx=W>820?9:7.5,gy=W>820?13:11,c=Math.ceil(W/gx)+4,r=Math.ceil(H/gy)+4;N=c*r;X=new Float32Array(N);Y=new Float32Array(N);A=new Float32Array(N);L=new Float32Array(N);Z=new Float32Array(N);own=new Uint8Array(N);
+  /* hair grows in a swirl around a crown, like a real head */
+  const kx=W*.72,ky=H*.3;let n=0;for(let j=0;j<r;j++)for(let i=0;i<c;i++){const q=noise(i,j),u=noise(j+9,i+4);X[n]=(i-2)*gx+(q-.5)*gx;Y[n]=(j-2)*gy+(u-.5)*gy;A[n]=Math.atan2(Y[n]-ky,(X[n]-kx)*.8)+.95+(q-.5)*.5;L[n]=25+u*15;Z[n]=noise(i*3,j*7);n++}
+  const o=pin.getBoundingClientRect(),rows=[];box.querySelectorAll('.l').forEach(e=>{const b=e.getBoundingClientRect(),t=b.top-o.top,hh=b.height,k=rows.find(v=>Math.abs(v.t-t)<8);if(!k)rows.push({t,h:hh,tale:e.classList.contains('tale')})});
+  passes=[];rows.forEach(v=>{if(!v.tale)passes.push({y:v.t+v.h*.5,r:v.h*.5+7});else{const m=v.h>150?2:1;for(let k=0;k<m;k++)passes.push({y:v.t+v.h*(k+.5)/m,r:v.h/m*.5+24})}})}
+ function draw(){raf=0;if(!N)return;cx.clearRect(0,0,W,H);const P=passes.length,at=p*P,now=Math.min(P-1,Math.floor(at)),f=at-now,a=new Path2D,b=new Path2D,g=new Path2D;
+  for(let n=0;n<N;n++){if(own[n])continue;let s=1;for(let k=0;k<=now;k++){const q=passes[k],dy=Math.abs(Y[n]-q.y)-(Z[n]-.5)*9;if(dy>q.r+26)continue;const reach=k<now||p>=1?1e5:f*(W+200)-100,x=k%2?W-X[n]:X[n];if(x<reach){s=Math.min(s,cl((dy-q.r)/26))}}
+   if(s<.12)continue;const l=L[n]*s,ex=X[n]+Math.cos(A[n])*l,ey=Y[n]+Math.sin(A[n])*l,t=Z[n]<.62?a:Z[n]<.9?b:g;t.moveTo(X[n],Y[n]);t.quadraticCurveTo(X[n]+Math.cos(A[n]-.35)*l*.55,Y[n]+Math.sin(A[n]-.35)*l*.55,ex,ey)}
+  cx.lineCap='round';cx.lineWidth=W>820?10.5:9;cx.strokeStyle='#0b0e0c';cx.stroke(a);cx.lineWidth=4;cx.strokeStyle='#242a27';cx.stroke(b);cx.lineWidth=2;cx.strokeStyle='#4a534e';cx.stroke(g);
+  if(bits.length){cx.lineWidth=3;cx.strokeStyle='#0b0e0c';cx.beginPath();bits=bits.filter(t=>{t.v+=.5;t.y+=t.v;t.x+=t.u;t.a+=t.w;cx.moveTo(t.x,t.y);cx.lineTo(t.x+Math.cos(t.a)*t.l,t.y+Math.sin(t.a)*t.l);return t.y<H+30});cx.stroke()}
+  const q=passes[now];if(!q)return;let hx,hy,ha;if(hand){hx=hand.x;hy=hand.y;ha=hand.a}else{const d=now%2,run=f*(W+200)-100;hx=d?W-run:run;hy=q.y;ha=d?-90:90;if(p<=0||p>=1)hx=d?-400:W+400;if(p<=0)hx=-400}
+  const cw=clip.clientWidth;clip.style.transform=`translate(${hx-cw/2}px,${hy-cw*.12}px) rotate(${ha}deg)`;clip.style.transformOrigin=`50% ${cw*.12}px`;
+  if(!hand&&p>0&&p<1&&head!=null&&Math.abs(hx-head)>3&&bits.length<130)for(let i=0;i<5;i++)drop(hx,hy+(Math.random()-.5)*q.r*1.7);head=hx;if(bits.length)ask()}
+ const drop=(x,y)=>bits.push({x,y,v:-2-Math.random()*3,u:(Math.random()-.5)*5,a:Math.random()*6,w:(Math.random()-.5)*.3,l:10+Math.random()*16}),ask=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+ function shear(e){const o=pin.getBoundingClientRect(),x=e.clientX-o.left,y=e.clientY-o.top,R=W>820?62:44,dx=last?x-last.x:0,dy=last?y-last.y:0,m=Math.hypot(dx,dy);let a=hand?hand.a:0;if(m>2){let t=Math.atan2(dy,dx)*57.3+90,df=((t-a+540)%360)-180;a+=df*.22}
+  const n0=Math.max(1,Math.ceil(m/24));let c=0;for(let k=1;k<=n0;k++){const qx=x-dx*(1-k/n0),qy=y-dy*(1-k/n0);for(let n=0;n<N;n++)if(!own[n]){const ax=X[n]-qx,ay=Y[n]-qy;if(ax*ax+ay*ay<R*R*(.8+Z[n]*.35)){own[n]=1;if(c++%5==0&&bits.length<160)drop(X[n],Y[n])}}}
+  hand={x,y,a};last={x,y};ask()}
+ cv.onpointerenter=cv.onpointerdown=e=>{last=null;shear(e)};cv.onpointermove=shear;cv.onpointerleave=cv.onpointerup=cv.onpointercancel=e=>{if(e.type=='pointerup'&&e.pointerType=='mouse')return;hand=last=null;ask()};
+ $('#grow').onclick=()=>{own.fill(0);const t=box.offsetTop+innerHeight*.2;scrollTo({top:t,behavior:'smooth'})};
+ return{scroll(){const b=box.getBoundingClientRect();if(b.top>innerHeight*1.2||b.bottom<0)return;size();const v=cl((-b.top+innerHeight*.12)/((box.offsetHeight-innerHeight)*.86));if(hand&&v!=p&&!matchMedia('(hover:hover)').matches)hand=null;p=v;yours.classList.toggle('on',p>=.98);ask()},again(){N=0}}})();
+addEventListener('resize',()=>hair.again());document.fonts&&document.fonts.ready.then(()=>{hair.again();move()});
+/* things that arrive when you reach them */
+if(!still){document.documentElement.classList.add('go');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.01,rootMargin:'0px 0px -8% 0px'});
+ $$('.facts li,.facts details,.dates .bar').forEach((e,i)=>{e.classList.add('rv');e.style.setProperty('--from',(i%2?70:-70)+'px')});$$('.rv').forEach(e=>io.observe(e));
+ /* the photo is clipped to nothing until it is seen, so watch the box beside it */
+ $$('.facts.pic').forEach(f=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){f.querySelector('img').classList.add('seen');o.disconnect()}},{threshold:.12}).observe(f))}
+$$('.page h1').forEach(h=>{h.setAttribute('aria-label',h.innerText.replace(/\n/g,' '));let k=0;h.innerHTML=h.innerHTML.split(/<br>/).map(l=>l.split(' ').map(w=>`<span class="w" aria-hidden="true"><span style="--k:${k++}">${w}</span></span>`).join(' ')).join('<br>')});
+const hue={home:'--green',milo:'--sky',day:'--orange',taxes:'--yellow',pricing:'--pink',start:'--green'};
+function show(id){stop();$$('.page').forEach(p=>p.classList.toggle('on',p.id==id));$$('nav a').forEach(a=>a.getAttribute('href')=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));sheet(false);scrollTo(0,0);if(id=='home')run();if(id=='milo')talk(0);if(id=='day')board();if(id=='taxes')tax();if(id=='pricing')calc();move()}
+let trip=0;const here=()=>hue[location.hash.slice(1)]?location.hash.slice(1):'home';
+function go(){const id=here(),n=++trip,w=$('#wipe');if(still)return show(id);w.classList.add('on');[...w.children].forEach((b,i)=>{b.style.setProperty('--c',`var(${i==1?'--white':hue[id]})`);b.getAnimations().forEach(a=>a.cancel());b.animate([{transform:'translateX(-112%)'},{transform:'none',offset:.42},{transform:'none',offset:.56},{transform:'translateX(112%)'}],{duration:900,delay:i*55,easing:'cubic-bezier(.6,0,.3,1)',fill:'both'})});setTimeout(()=>{if(n==trip)show(id)},510);setTimeout(()=>{if(n==trip)w.classList.remove('on')},1080)}
+addEventListener('hashchange',go);show(here());
+</script></body></html>
